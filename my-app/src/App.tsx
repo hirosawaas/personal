@@ -1,26 +1,27 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-function App() {
+import { NavigationBar } from './components/NavigationBar';
+import { Home } from './pages/Home';
+import { SettingPage } from './pages/Setting';
+import { SettingValues } from './utils/types';
+
+const App: React.FC = () => {
+  const [setting, setSetting] = useState<SettingValues>({
+    addValue: 10,
+    subtractValue: 5,
+    divisionValue: 2,
+  });
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <NavigationBar />
+      <Routes>
+        <Route path="/" element={<Home setting={setting} />} />
+        <Route path="/setting" element={<SettingPage setting={setting} onSave={setSetting} />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
