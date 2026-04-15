@@ -9,7 +9,7 @@ interface SettingProps {
 
 export const Setting: React.FC<SettingProps> = ({ initialSetting, onSave }) => {
   const [setting, setSetting] = useState<SettingValues>(
-    initialSetting ?? { addValue: 0, subtractValue: 0, divisionValue: 1 }
+    initialSetting ?? { addValue1: 0, addValue2: 0, addValue3: 0, addValue4: 0, subtractValue: 0, divisionValue: 1 }
   );
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,9 +33,36 @@ export const Setting: React.FC<SettingProps> = ({ initialSetting, onSave }) => {
       <TextField
         fullWidth
         label="足す値 (Add Value)"
-        name="addValue"
+        name="addValue1"
         type="number"
-        value={setting.addValue}
+        value={setting.addValue1}
+        onChange={handleChange}
+        margin="normal"
+      />
+      <TextField
+        fullWidth
+        label="足す値 (Add Value)"
+        name="addValue2"
+        type="number"
+        value={setting.addValue2}
+        onChange={handleChange}
+        margin="normal"
+      />
+      <TextField
+        fullWidth
+        label="足す値 (Add Value)"
+        name="addValue3"
+        type="number"
+        value={setting.addValue3}
+        onChange={handleChange}
+        margin="normal"
+      />
+      <TextField
+        fullWidth
+        label="足す値 (Add Value)"
+        name="addValue4"
+        type="number"
+        value={setting.addValue4}
         onChange={handleChange}
         margin="normal"
       />

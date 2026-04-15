@@ -1,9 +1,28 @@
 import { InputValues, SettingValues } from './types';
 
-export function calculateResult(input: InputValues, setting: SettingValues): number {
-  const sum = input.scoreA + input.scoreB + setting.addValue;
-  if (setting.divisionValue === 0) {
-    return 0; // 0除算回避
-  }
-  return sum / setting.divisionValue;
+export interface CalculationResult {
+  resultA: number;
+  resultB: number;
+  resultC: number;
+  resultD: number;
+  totalResult: number;
+}
+
+export function calculateResultPerItem(
+  input: InputValues,
+  setting: SettingValues
+): CalculationResult {
+  const calcA = (input.scoreA - 25000) / setting.divisionValue + setting.addValue1;
+  const calcB = (input.scoreB - 25000) / setting.divisionValue + setting.addValue2;
+  const calcC = (input.scoreC - 25000) / setting.divisionValue + setting.addValue3;
+  const calcD = (input.scoreD - 25000) / setting.divisionValue + setting.addValue4;
+  const total = calcA + calcB + calcC + calcD;
+
+  return {
+    resultA: calcA,
+    resultB: calcB,
+    resultC: calcC,
+    resultD: calcD,
+    totalResult: total,
+  };
 }

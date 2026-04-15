@@ -8,9 +8,12 @@ import { SettingValues } from './utils/types';
 
 const App: React.FC = () => {
   const [setting, setSetting] = useState<SettingValues>({
-    addValue: 10,
-    subtractValue: 5,
-    divisionValue: 2,
+    addValue1: 110,
+    addValue2: 55,
+    addValue3: 0,
+    addValue4: -165,
+    subtractValue: 0,
+    divisionValue: 1000,
   });
 
   return (
