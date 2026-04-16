@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextField, Box } from '@mui/material';
+import { TextField, Box, Typography } from '@mui/material';
 
 interface Props {
   input: { scoreA: number; scoreB: number; scoreC: number; scoreD: number };
@@ -17,16 +17,20 @@ export const InputForm: React.FC<Props> = ({ input, onChange }) => {
 
   return (
     <Box sx={{ maxWidth: 400, mx: 'auto', mt: 4, p: 2, boxShadow: 3, borderRadius: 2 }}>
+      <Typography variant="h5" component="h1" gutterBottom>
+        点数入力
+      </Typography>
       <TextField
-        label="Score A"
+        label="1着"
         name="scoreA"
         type="number"
         value={input.scoreA}
         onChange={handleChange}
         fullWidth
+        sx={{ mt: 2 }}
       />
       <TextField
-        label="Score B"
+        label="2着"
         name="scoreB"
         type="number"
         value={input.scoreB}
@@ -35,7 +39,7 @@ export const InputForm: React.FC<Props> = ({ input, onChange }) => {
         sx={{ mt: 2 }}
       />
       <TextField
-        label="Score C"
+        label="3着"
         name="scoreC"
         type="number"
         value={input.scoreC}
@@ -44,7 +48,7 @@ export const InputForm: React.FC<Props> = ({ input, onChange }) => {
         sx={{ mt: 2 }}
       />
       <TextField
-        label="Score D"
+        label="4着"
         name="scoreD"
         type="number"
         value={input.scoreD}

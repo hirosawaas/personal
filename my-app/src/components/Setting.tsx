@@ -32,7 +32,7 @@ export const Setting: React.FC<SettingProps> = ({ initialSetting, onSave }) => {
       </Typography>
       <TextField
         fullWidth
-        label="足す値 (Add Value)"
+        label="順位点（1着）"
         name="addValue1"
         type="number"
         value={setting.addValue1}
@@ -41,7 +41,7 @@ export const Setting: React.FC<SettingProps> = ({ initialSetting, onSave }) => {
       />
       <TextField
         fullWidth
-        label="足す値 (Add Value)"
+        label="順位点（2着）"
         name="addValue2"
         type="number"
         value={setting.addValue2}
@@ -50,7 +50,7 @@ export const Setting: React.FC<SettingProps> = ({ initialSetting, onSave }) => {
       />
       <TextField
         fullWidth
-        label="足す値 (Add Value)"
+        label="順位点（3着）"
         name="addValue3"
         type="number"
         value={setting.addValue3}
@@ -59,7 +59,7 @@ export const Setting: React.FC<SettingProps> = ({ initialSetting, onSave }) => {
       />
       <TextField
         fullWidth
-        label="足す値 (Add Value)"
+        label="順位点（4着）"
         name="addValue4"
         type="number"
         value={setting.addValue4}
